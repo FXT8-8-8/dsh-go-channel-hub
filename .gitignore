@@ -1,0 +1,5 @@
+node_modules/
+run.log
+self-contained.enabled
+*.bak*
+package-lock.json
