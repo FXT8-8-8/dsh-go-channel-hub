@@ -1,0 +1,76 @@
+{
+  "name": "dsh-go-channel-hub",
+  "version": "1.0.1",
+  "type": "module",
+  "main": "lib/index.js",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "渠道聚合",
+      "en": "Channel Hub"
+    },
+    "icon": "alarm",
+    "contributes": {
+      "composer.strip": [
+        {
+          "id": "expiry",
+          "icon": "alarm",
+          "panel": "detail"
+        }
+      ],
+      "panels": [
+        {
+          "id": "detail",
+          "title": {
+            "zh": "渠道聚合",
+            "en": "Channel Hub"
+          },
+          "icon": "alarm",
+          "placement": [
+            "chat.panel",
+            "session.tab",
+            "features"
+          ],
+          "presentation": "sheet"
+        }
+      ]
+    }
+  },
+  "dependencies": {
+    "jsqr": "^1.4.0",
+    "pngjs": "^7.0.0"
+  },
+  "license": "MIT",
+  "description": "渠道聚合（Channel Hub）：13 个免费渠道的积分、登录态、模型开关与自动签到聚合面板；内建副本可独立运行。",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FXT8-8-8/dsh-go-channel-hub.git"
+  },
+  "files": [
+    "lib",
+    "vendor",
+    "toggle.sh",
+    "cordis.patch.yml",
+    "postinstall.mjs",
+    "README.md"
+  ],
+  "scripts": {
+    "postinstall": "node postinstall.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-go",
+    "plugin",
+    "channel",
+    "credits",
+    "checkin"
+  ]
+}
