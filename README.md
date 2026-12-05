@@ -1,10 +1,10 @@
 # 渠道聚合 Channel Hub
 
-dsh-go 手机 App 的原生插件：把 13 个「积分换模型」渠道聚合成一个面板——积分余额、登录态、模型开关、自动签到、自动续签、低分自动切换。
+dsh-go 手机 App 的原生插件：把 16 个「积分换模型」渠道聚合成一个面板——积分余额、登录态、模型开关、自动签到、自动续签、低分自动切换。
 
 ## 功能
 
-- **渠道列表**：千问办公（国内/国际）、秒悟 Meoo、WPS 灵犀、SCNet、CodeArts、CodeBuddy、TRAE、Qoder、Loomy、Raccoon、LobsterAI、MiniMax Code
+- **渠道列表**：千问办公（国内/国际）、秒悟 Meoo、WPS 灵犀、SCNet、CodeArts、CodeBuddy、TRAE、Qoder、Loomy、Raccoon、LobsterAI、MiniMax Code、MonkeyCode（国内/国际）、百智云
 - **两个口径分开**：
   - 渠道页：账号/渠道的**总余额**（0 分不显示）
   - 积分页：只列 **30 天内明确到期**的额度，一行一个到期日，日期与金额严格对应
@@ -18,6 +18,17 @@ dsh-go 手机 App 的原生插件：把 13 个「积分换模型」渠道聚合�
 - **低分切换**：首位账号 0 分时自动把有分账号排到前面
 - **防空壳**：credentialRef 指向不存在凭证的残留壳自动回收（三重保护：凭证读不到不动手、判壳比例过高不动手、连续 3 轮确认才删，登录进行中/15 分钟宽限期内不碰）
 - **防风控**：同域名串行 + 2.5s 最小间隔 + 随机抖动；403/429 冷却 10 分钟
+- **MonkeyCode 与百智云本地直连**：这两家的余额、每日签到、模型开关、低分切换、
+  删除账号全部由插件自己打上游（`lib/local-mkbz.mjs` + `vendor/mk-bz/`），
+  不再调用 Jet Hub 的 `/api/jet-hub` RPC。账号登记表仍读
+  `~/.dsh/jet-hub/state.json` 那份**静态文件**（建号时写入的 accountId ↔ 凭据键
+  对应关系），那个插件停不停用都不影响这两家签到。
+  **模型侧也已本地化**（`lib/local-mkbz-llm.mjs` + `lib/local-mkbz-pool.mjs`）：
+  启动后延迟检测 `llm` 里这两家的 provider 有没有人注册，两次都缺才由本插件补注册
+  （Jet Hub 在位时**主动让位**，不抢 —— 它的适配器接完整账号池，功能更多）。
+  实测：两家推理均通过（`monkeycode-basic/deepseek-flash`、`baizhi/deepseek-flash`）。
+  ⚠️ MonkeyCode 网关要求请求**必须带 system**（签名取 system 文本），无 system 会 403 ——
+  DSH 真实调用恒带 system，故不受影响；手工 curl 测试时记得加。
 - **登录回填**：浏览器授权后自动检测、回填、续签 token、延迟采余额
 
 ## 采集分层（0.6.2）

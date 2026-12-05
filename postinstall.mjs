@@ -18,6 +18,9 @@ const NEED = [
   '@deepseek-ai/schemastery',
   '@earendil-works/pi-ai',
   'zod',
+  // MonkeyCode / 百智云 本地签到与余额（vendor/mk-bz/credits-bundle.mjs）里
+  // opencode-proxy 建 dispatcher 要用 undici；引擎自带，npm 上装的是另一份。
+  'undici',
 ]
 
 function findEngineModules() {
