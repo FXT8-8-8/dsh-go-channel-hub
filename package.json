@@ -1,10 +1,10 @@
 {
   "name": "dsh-go-channel-hub",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "private": false,
   "type": "module",
   "main": "lib/index.js",
-  "description": "dsh-go 原生插件：16 个积分渠道聚合面板，积分余额、登录态、模型开关、自动签到与低分自动切换",
+  "description": "dsh-go 原生插件：16 个积分渠道聚合面板，积分余额、登录态、模型开关、自动签到与低分自动切换；修复续签误清空账号凭证导致渠道掉线",
   "license": "MIT",
   "repository": {
     "type": "git",

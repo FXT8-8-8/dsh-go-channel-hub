@@ -1276,7 +1276,19 @@ export async function apply(ctx, config = {}) {
     mount('/model-pool/account/reauth', 'POST', async (request, response) => {
       const body = await readJsonBody(request)
       const platform = manager.get(body.provider)
-      await platform.reauthenticate(String(body.id ?? ''), body.credential, typeof body.label === 'string' ? body.label : undefined)
+      const incoming = body.credential
+      const hasFresh = incoming !== null && typeof incoming === 'object' && Object.keys(incoming).length > 0
+      if (!hasFresh) {
+        // 不带新凭证 = 调用方想「续签」，不是「换凭证」（积分自愈 selfHealGateway 就是这种）。
+        // 这里绝不能走 reauthenticate —— 那会把现有 accessToken / serviceAk 清空，
+        // 表现成 meoo 刚登录两分钟整条掉线。改成只做刷新：适配器自己用
+        // refreshToken 续期并写回，续不动也只是刷新失败，不会破坏已有凭证。
+        await platform.refresh().catch(() => {})
+        await platform.rebuild?.()
+        sendJson(response, 200, { refreshed: true, platforms: manager.snapshot() })
+        return
+      }
+      await platform.reauthenticate(String(body.id ?? ''), incoming, typeof body.label === 'string' ? body.label : undefined)
       await platform.rebuild?.()
       sendJson(response, 200, { platforms: manager.snapshot() })
     })

@@ -301,7 +301,14 @@ function createPlatform(spec) {
     async reauthenticate(id, credential, label) {
       const account = this.state.accounts.find((item) => item.id === id)
       if (account === undefined) throw new Error(`${displayName} 没有这个账号：${id}`)
-      account.credential = credential
+      // 空凭证不覆盖已有凭证。
+      // 踩过的坑：积分自愈链路 selfHealGateway 发的就是不带 credential 的
+      // `{ provider, id }`（本意是"续签"），这里无条件赋值会把 accessToken /
+      // refreshToken / serviceAk 一并抹成 undefined，落盘后 meoo 刚登录两分钟
+      // 就整条掉线（实测 22:00:12 两条「自动续签 … 成功」之后 credential 全空）。
+      const fresh = credential !== null && typeof credential === 'object'
+        && Object.keys(credential).length > 0
+      if (fresh) account.credential = credential
       if (typeof label === 'string' && label !== '') account.label = label
       account.reauthenticatedAt = Date.now()
       delete account.authError
