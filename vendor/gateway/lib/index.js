@@ -625,13 +625,15 @@ export async function apply(ctx, config = {}) {
       .catch((error) => warn(`初始化刷新失败：${String(error)}`))
   }, 0).unref?.()
 
-  // CodeArts 保活子进程（用户要求）：独立进程续期，主进程忙时也不掉登录
+  // 统一后台保活（用户要求）：一个独立进程续华为云 + meoo 两家，主进程忙时也不掉登录。
+  // 传的是 `model-pool` 目录而不是单个文件——keeper-all-main.js 会自己找
+  // meoo.json（魔桥账号）、codearts.json（网关侧账号，可能为空）、
+  // 以及 .credentials.yaml 里的 CODEARTS_ACCOUNT_*（渠道池真正的账号）。
   const keeper = config.keeper === false
     ? undefined
     : startKeeper({
-        // 保活我们自己的账号状态（原生文件只在登录时读一次）
-        accountsPath: join(stateDir, `${CODEARTS_KEY}.json`),
-        intervalMs: config.keeperIntervalMs ?? 15 * 60_000,
+        accountsPath: stateDir,
+        intervalMs: config.keeperIntervalMs ?? 10 * 60_000,
         warn,
       })
 

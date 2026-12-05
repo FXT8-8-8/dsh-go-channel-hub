@@ -10,7 +10,7 @@
 import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
-const SCRIPT = fileURLToPath(new URL('./keeper-main.js', import.meta.url))
+const SCRIPT = fileURLToPath(new URL('./keeper-all-main.js', import.meta.url))
 
 /**
  * 启动保活。

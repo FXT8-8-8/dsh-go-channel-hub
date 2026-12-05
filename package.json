@@ -1,8 +1,27 @@
 {
   "name": "dsh-go-channel-hub",
-  "version": "1.0.4",
+  "version": "1.0.5",
+  "private": false,
   "type": "module",
   "main": "lib/index.js",
+  "description": "dsh-go 原生插件：16 个积分渠道聚合面板，积分余额、登录态、模型开关、自动签到与低分自动切换",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FXT8-8-8/dsh-go-channel-hub.git"
+  },
+  "homepage": "https://github.com/FXT8-8-8/dsh-go-channel-hub#readme",
+  "bugs": {
+    "url": "https://github.com/FXT8-8-8/dsh-go-channel-hub/issues"
+  },
+  "keywords": [
+    "dsh-go",
+    "dsh-go-plugin",
+    "channel-hub",
+    "credit",
+    "quota",
+    "panel"
+  ],
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
@@ -44,10 +63,6 @@
       ]
     }
   },
-  "dependencies": {
-    "jsqr": "^1.4.0",
-    "pngjs": "^7.0.0"
-  },
   "files": [
     "lib",
     "vendor",
@@ -55,5 +70,9 @@
     "cordis.patch.yml",
     "postinstall.mjs",
     "README.md"
-  ]
+  ],
+  "dependencies": {
+    "jsqr": "^1.4.0",
+    "pngjs": "^7.0.0"
+  }
 }
